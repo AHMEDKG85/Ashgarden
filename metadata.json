@@ -1,0 +1,6 @@
+{
+  "name": "Small Magic",
+  "description": "A sunlit 3D wizard sandbox, duel, and boss fight game with destructible stone ruins, elemental spell combos, singularity, cleave, and time rewind.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
