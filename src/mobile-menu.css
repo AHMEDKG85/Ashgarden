@@ -1,0 +1,316 @@
+/* Phone title and standard menu pages. Keep the arena, map and other
+   custom pages in charge of their own layouts. */
+#lobby[data-mobile-page] .input-hint { display:none }
+html.mobile-device #lobby {
+  --edge-l:max(16px,env(safe-area-inset-left));
+  --edge-r:max(16px,env(safe-area-inset-right));
+  --edge-t:max(10px,env(safe-area-inset-top));
+  --edge-b:max(10px,env(safe-area-inset-bottom));
+  -webkit-text-size-adjust:100%;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-touch-callout:none;
+  touch-action:pan-y;
+}
+html.mobile-device #lobby #me {
+  top:var(--edge-t); right:var(--edge-r); min-width:44px; min-height:44px; padding:0;
+}
+html.mobile-device #lobby #me .face { width:36px; height:36px; font-size:17px }
+html.mobile-device #lobby #melock { top:calc(var(--edge-t) + 10px); right:calc(var(--edge-r) + 52px); font-size:12px }
+html.mobile-device #lobby:not(.own) .foot { display:none }
+html.mobile-device #lobby:not(.own)[data-mobile-page] p.link { -webkit-user-select:all; user-select:all; overflow-wrap:anywhere }
+html.mobile-device #lobby:not(.own)[data-mobile-page] .col .list button:active { color:#fff6dc; opacity:1 }
+
+/* Main menu and pause. A single column leaves the landmark visible on
+   landscape phones. Portrait puts the skyline between logo and choices. */
+html.mobile-device #lobby:is([data-mobile-page=main],[data-mobile-page=pause]) {
+  --title-w:min(334px,55vw);
+  --choice-h:clamp(44px,12vh,60px);
+  --gutter:clamp(20px,6vw,84px);
+}
+html.mobile-device #lobby[data-mobile-page=main]::before {
+  background:linear-gradient(90deg,#090817eb 0%,#100c20c9 26%,#110c1e88 44%,transparent 76%),linear-gradient(0deg,#09051366,transparent 70%);
+}
+html.mobile-device #lobby:is([data-mobile-page=main],[data-mobile-page=pause]) .col {
+  display:flex; flex-direction:column; box-sizing:border-box; padding:0;
+  inset:var(--edge-t) auto var(--edge-b) max(var(--gutter),var(--edge-l));
+  width:var(--title-w); max-width:calc(100vw - var(--edge-l) - var(--edge-r));
+  justify-content:center;
+}
+html.mobile-device #lobby:is([data-mobile-page=main],[data-mobile-page=pause]) .col h1 { margin:0 }
+html.mobile-device #lobby:is([data-mobile-page=main],[data-mobile-page=pause]) .col .logo { width:100% }
+html.mobile-device #lobby:is([data-mobile-page=main],[data-mobile-page=pause]) .col .under {
+  margin:6px 0 0; font-size:clamp(14px,3.9vh,19px); letter-spacing:.05em; color:#ffe2a0;
+}
+html.mobile-device #lobby[data-mobile-page=main] .col .page { display:none }
+html.mobile-device #lobby[data-mobile-page=pause] .col .page {
+  margin:2.8vh 0 0; font-size:13px; height:auto; letter-spacing:.2em;
+}
+html.mobile-device #lobby:is([data-mobile-page=main],[data-mobile-page=pause]) .col .body {
+  display:block; overflow:auto; touch-action:pan-y; overscroll-behavior:contain;
+  margin:clamp(9px,4vh,40px) 0 0; padding:0; scrollbar-width:thin; scrollbar-color:#f6cd8773 transparent;
+}
+html.mobile-device #lobby:is([data-mobile-page=main],[data-mobile-page=pause]) .col .list {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin:0;
+}
+html.mobile-device #lobby:is([data-mobile-page=main],[data-mobile-page=pause]) .col .list button {
+  display:flex; align-items:center; gap:6px; box-sizing:border-box; width:100%; margin:0;
+  grid-column:1 / -1; padding:3px 6px 3px 23px; min-height:var(--choice-h);
+  font-size:clamp(20px,5.5vh,27px); letter-spacing:.045em; line-height:1.18; opacity:.94;
+  text-shadow:0 1px 5px #0c0516; touch-action:pan-y; transform:none;
+}
+html.mobile-device #lobby:not(.own)[data-mobile-page] .col .list button::before {
+  width:8px; height:8px; margin-top:-4px; left:5px;
+}
+html.mobile-device #lobby[data-mobile-page=main] .col .list button em.new {
+  font-size:11px; margin:0 0 0 auto; padding:0 0 0 12px; letter-spacing:.16em; white-space:nowrap;
+}
+html.mobile-device #lobby[data-mobile-page=main] .col .list button em.new::before { width:4px; height:4px; margin-top:-2px }
+html.mobile-device:not(.mobile-pad):not(.mobile-connected) #lobby[data-mobile-page=main] :is([data-do=sandbox],[data-do=bosses],[data-do=handmode]) .new { display:none }
+html.mobile-device:not(.mobile-pad):not(.mobile-connected) #lobby[data-mobile-page=main] .input-hint {
+  display:inline-flex; align-items:center; gap:6px; margin-left:auto;
+  font-size:14px; font-style:italic; letter-spacing:.02em; color:#f8e5c8;
+  text-shadow:0 1px 2px #140b24,0 1px 6px #0a0512;
+}
+html.mobile-device:not(.mobile-pad):not(.mobile-connected) #lobby[data-mobile-page=main] :is([data-do=sandbox],[data-do=bosses]) .input-hint { color:#ffe2a0 }
+html.mobile-device #lobby[data-mobile-page=main] .input-hint::before {
+  content:''; width:20px; height:20px; background:currentColor;
+  --icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 5h10c3 0 4 3 5 10 .7 5-2 6-6 1H8c-4 5-6.7 4-6-1C3 8 4 5 7 5Z M6 11h4 M8 9v4 M15 12h.3 M18 10h.3'/%3E%3C/svg%3E");
+  -webkit-mask:var(--icon) center / contain no-repeat;
+  mask:var(--icon) center / contain no-repeat;
+}
+html.mobile-device #lobby[data-mobile-page=main] :is([data-do=sandbox],[data-do=bosses]) .input-hint::before {
+  --icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10a5.5 5.5 0 1 1 10-2.5 M10 22l-6-7q-1-2 1.4-2l2.8 2V7a1.6 1.6 0 0 1 3.2 0v5l5.5-1q3 0 3 3v2l-2 6Z'/%3E%3C/svg%3E");
+}
+html.mobile-device #lobby[data-mobile-page=main] [data-do=handmode] .input-hint::before {
+  --icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='10' r='7'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3Cpath d='M12 17v4 M6 21h12'/%3E%3C/svg%3E");
+}
+html.mobile-device #lobby[data-mobile-page=main] .col .list button:is([data-do=controls],[data-do=settings],[data-do=credits]) {
+  grid-column:auto; justify-content:center; min-height:44px; margin-top:clamp(4px,2vh,14px);
+  padding:3px 0; font-size:clamp(15px,4vh,17px); letter-spacing:.025em;
+  border-top:1px solid #f8cf8066;
+}
+html.mobile-device #lobby[data-mobile-page=main] .col .list button:is([data-do=controls],[data-do=settings],[data-do=credits])::before {
+  top:0; left:calc(50% - 3px); width:6px; height:6px; margin-top:-3px;
+}
+@media (max-height:350px) and (orientation:landscape) {
+  html.mobile-device #lobby[data-mobile-page=main] .col .under { display:none }
+  html.mobile-device #lobby[data-mobile-page=main] .col .body { margin-top:5px }
+}
+@media (orientation:portrait) {
+  html.mobile-device #lobby[data-mobile-page=main]::before {
+    background:linear-gradient(180deg,#090718df 0,#100c2066 24%,#100c201a 37%,#0f0b1db3 58%,#100a1cf5 100%);
+  }
+  html.mobile-device #lobby:is([data-mobile-page=main],[data-mobile-page=pause]) .col {
+    --title-w:min(84vw,408px); --choice-h:clamp(48px,8vh,66px);
+    margin-inline:auto; inset:calc(var(--edge-t) + 6px) 0 calc(var(--edge-b) + 3vh);
+    text-align:center;
+  }
+  html.mobile-device #lobby[data-mobile-page=main] .col { justify-content:space-between }
+  html.mobile-device #lobby[data-mobile-page=main] .col h1 { margin-top:max(52px,9vh) }
+  html.mobile-device #lobby[data-mobile-page=main] .col .under { margin-top:10px }
+  html.mobile-device #lobby[data-mobile-page=main] .col .body { margin-top:auto }
+  html.mobile-device #lobby:is([data-mobile-page=main],[data-mobile-page=pause]) .col .list button {
+    font-size:clamp(20px,5.5vw,27px);
+  }
+}
+
+/* Standard subpages keep a fixed heading and Back target. The controls
+   and settings have one shared scroll surface, even at large font sizes. */
+html.mobile-device #lobby[data-mobile-page]:not(.own) .col .body p {
+  margin:0 0 1em; font-size:16px; line-height:1.43; max-width:none; letter-spacing:.02em;
+}
+html.mobile-device #lobby:is([data-mobile-page=settings],[data-mobile-page=controls],[data-mobile-page=credits])::before {
+  background:linear-gradient(120deg,#140e22f0,#110c20cb 70%,#161024ef);
+}
+html.mobile-device #lobby:is([data-mobile-page=settings],[data-mobile-page=controls],[data-mobile-page=credits]) .col {
+  display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:54px minmax(0,1fr);
+  inset:var(--edge-t) var(--edge-r) var(--edge-b) var(--edge-l);
+  margin-inline:auto; width:auto; max-width:610px; padding:0;
+}
+html.mobile-device #lobby:is([data-mobile-page=settings],[data-mobile-page=controls],[data-mobile-page=credits]) :is(h1,.under) { display:none }
+html.mobile-device #lobby:is([data-mobile-page=settings],[data-mobile-page=controls],[data-mobile-page=credits]) .col .page {
+  text-align:center; font-size:clamp(14px,4vw,18px); line-height:46px; margin:0; height:auto;
+  letter-spacing:.17em; color:#ffe2a0; opacity:1; border-bottom:1px solid #f1d9a455;
+}
+html.mobile-device #lobby:is([data-mobile-page=settings],[data-mobile-page=controls],[data-mobile-page=credits]) .col .body {
+  grid-area:2 / 1; display:block; margin:0; padding:8px 4px 18px;
+  touch-action:pan-y; overscroll-behavior:contain; overflow:auto; scrollbar-width:thin; scrollbar-color:#f6cd8773 transparent;
+}
+html.mobile-device #lobby:is([data-mobile-page=settings],[data-mobile-page=controls],[data-mobile-page=credits]) .col .list {
+  display:flex; gap:0; margin:0;
+}
+html.mobile-device #lobby:is([data-mobile-page=settings],[data-mobile-page=controls],[data-mobile-page=credits]) .col .list button {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:nowrap; gap:10px;
+  width:100%; box-sizing:border-box; min-height:48px; margin:0; padding:6px 8px 6px 20px;
+  font-size:clamp(16px,4.3vw,19px); letter-spacing:.02em; line-height:1.2; text-align:left;
+  border-bottom:1px solid #f1d9a41c; touch-action:pan-y; transform:none;
+}
+html.mobile-device #lobby[data-mobile-page=settings] .col .list button:not(:disabled) { opacity:1 }
+html.mobile-device #lobby[data-mobile-page=settings] .col .list button small { margin:0; min-width:0; text-align:right; font-size:.94em; color:#ffe2a0 }
+html.mobile-device #lobby[data-mobile-page=settings] .col .list button.slider { padding-block:2px }
+html.mobile-device #lobby[data-mobile-page=settings] .col .list button.slider .name { min-width:0; max-width:46%; margin:0 }
+html.mobile-device #lobby[data-mobile-page=settings] .col .list button.slider .bar { flex:1 0 64px; max-width:48%; height:44px; margin:0; touch-action:none }
+html.mobile-device #lobby[data-mobile-page=settings] .col .list button.slider small { min-width:3.5em }
+html.mobile-device #lobby[data-mobile-page=settings] .bar i::after { width:11px; height:11px; margin-top:-5.5px; right:-5.5px }
+html.mobile-device #lobby[data-mobile-page=controls] .col .keys {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr);
+  align-items:baseline; overflow:visible; margin:0; padding:8px 4px;
+  gap:18px 12px; width:auto; max-height:none; font-size:clamp(15px,3.9vw,19px);
+  letter-spacing:.02em; line-height:1.4; overflow-wrap:anywhere;
+}
+html.mobile-device #lobby:is([data-mobile-page=settings],[data-mobile-page=controls],[data-mobile-page=credits]) .col .list button[data-do=back] {
+  position:absolute; top:0; left:0; bottom:auto; justify-content:flex-start; gap:8px;
+  min-width:0; max-width:none; width:80px; padding:0 6px; min-height:46px;
+  opacity:1; border:none; color:#f6ead0; font-size:17px; text-align:left;
+}
+html.mobile-device #lobby:is([data-mobile-page=settings],[data-mobile-page=controls],[data-mobile-page=credits]) .col .list button[data-do=back]::before {
+  position:static; width:8px; height:8px; margin:0; background:none; box-shadow:none;
+  transform:rotate(-45deg); border-left:1.5px solid; border-top:1.5px solid;
+}
+html.mobile-device.mobile-pad #lobby .col .list button.at[data-do=back] {
+  color:#ffe2a0; text-shadow:0 0 10px #ffa840;
+}
+
+/* Keep the solo button and gold invitation independently tappable on
+   one row. Preserve the hand icon even if there is no room for "Touch". */
+html.mobile-device #lobby[data-mobile-page=main] .choice-row {
+  grid-column:1 / -1; width:100%; justify-content:space-between; gap:4px;
+}
+html.mobile-device #lobby[data-mobile-page=main] .col .choice-row button {
+  width:auto; min-width:0; padding-right:0;
+}
+html.mobile-device #lobby[data-mobile-page=main] .col .choice-row [data-do=sandbox] .input-hint {
+  font-size:0; gap:0;
+}
+html.mobile-device #lobby[data-mobile-page=main] .col .choice-row [data-do=openFriends] {
+  padding:0 2px; justify-content:center; opacity:1;
+}
+html.mobile-device #lobby[data-mobile-page=main] .col .choice-row button em.new {
+  margin:0; padding:9px 9px; font-size:clamp(11px,1.7vw,12px); letter-spacing:.09em;
+  border:1px solid #ffe2a07a; border-radius:2em; background:#1c1229a3; animation:none;
+}
+html.mobile-device #lobby[data-mobile-page=main] .choice-row em.new::before { display:none }
+html.mobile-device #lobby[data-mobile-page=main] .choice-row button:is(.at,:active) em.new {
+  background:#563a2a9e; border-color:#ffe2a0; text-decoration:none;
+}
+html.mobile-device #lobby[data-mobile-page=pause] .col .list [data-do=openFriends] small {
+  margin-left:auto; font-size:15px; white-space:nowrap; color:#ffdc99;
+}
+
+@media (orientation:landscape) and (max-height:500px) {
+  html.mobile-device #lobby[data-mobile-page=pause] .col:has([data-do=openFriends]) :is(h1,.under) { display:none }
+  html.mobile-device #lobby[data-mobile-page=pause] .col:has([data-do=openFriends]) .page { margin:0 }
+  html.mobile-device #lobby[data-mobile-page=pause] .col:has([data-do=openFriends]) .body { margin-top:6px }
+}
+
+/* Room creation replaces a solo world, and closing a host's room ends it
+   for the whole party. Keep the warning and both choices together. */
+html.mobile-device #lobby[data-mobile-page=openFriends]::before,
+html.mobile-device body:has(> #friend-hud) #lobby[data-mobile-page=leaveask]::before {
+  background:radial-gradient(ellipse,#1a1126e6,#090817c9);
+}
+html.mobile-device #lobby[data-mobile-page=openFriends] .col,
+html.mobile-device body:has(> #friend-hud) #lobby[data-mobile-page=leaveask] .col {
+  display:flex; flex-direction:column; justify-content:center; text-align:center;
+  inset:var(--edge-t) var(--edge-r) var(--edge-b) var(--edge-l); margin:auto;
+  width:auto; max-width:480px;
+}
+html.mobile-device #lobby[data-mobile-page=openFriends] .col :is(h1,.under),
+html.mobile-device body:has(> #friend-hud) #lobby[data-mobile-page=leaveask] :is(h1,.under,.page) { display:none }
+html.mobile-device #lobby[data-mobile-page=openFriends] .col .page {
+  font-size:13px; letter-spacing:.18em; margin:0 0 12px; height:auto; opacity:1;
+}
+html.mobile-device #lobby[data-mobile-page=openFriends] .col .body,
+html.mobile-device body:has(> #friend-hud) #lobby[data-mobile-page=leaveask] .col .body {
+  margin:0; overflow:auto; overscroll-behavior:contain; touch-action:pan-y;
+}
+html.mobile-device #lobby .col .friends-room { margin:0; width:auto }
+html.mobile-device #lobby .friends-room h2 { font-size:clamp(27px,6vw,36px) }
+html.mobile-device #lobby .friends-room .seats {
+  justify-content:center; margin:10px auto 18px; font-size:12px; letter-spacing:.12em; gap:10px;
+}
+html.mobile-device #lobby .friends-room .seats i { width:6px; height:6px }
+html.mobile-device #lobby .friends-room .seats::after { display:none }
+html.mobile-device #lobby[data-mobile-page=openFriends] .col .body p,
+html.mobile-device body:has(> #friend-hud) #lobby[data-mobile-page=leaveask] .col .body p {
+  margin:0 auto 8px; max-width:30em;
+}
+html.mobile-device body:has(> #friend-hud) #lobby[data-mobile-page=leaveask] .col p:first-child {
+  font-size:clamp(22px,5vw,31px); font-style:italic;
+}
+html.mobile-device #lobby[data-mobile-page=openFriends] .col .list,
+html.mobile-device body:has(> #friend-hud) #lobby[data-mobile-page=leaveask] .col .list {
+  margin-top:16px; display:flex; flex-flow:row wrap; gap:8px; justify-content:center;
+}
+html.mobile-device #lobby[data-mobile-page=openFriends] .col .list button,
+html.mobile-device body:has(> #friend-hud) #lobby[data-mobile-page=leaveask] .col .list button {
+  box-sizing:border-box; min-height:46px; padding:8px 18px; border-radius:2em;
+  border:1px solid #ffe2a07a; font-size:17px; letter-spacing:.02em; text-align:center;
+  transform:none; opacity:1;
+}
+html.mobile-device #lobby[data-mobile-page=openFriends] .col .list button.at,
+html.mobile-device body:has(> #friend-hud) #lobby[data-mobile-page=leaveask] .col .list button.at {
+  background:linear-gradient(#ffeeb9,#e6b161); color:#382134; text-shadow:none;
+}
+html.mobile-device #lobby[data-mobile-page=openFriends] .list button::before,
+html.mobile-device body:has(> #friend-hud) #lobby[data-mobile-page=leaveask] .list button::before { display:none }
+
+/* One live roster and one set of room actions. The HUD owns their state,
+   while the pause menu reserves a second column, or a lower row in portrait. */
+html.mobile-device body:has(> #friend-hud) {
+  --party-edge:max(18px,env(safe-area-inset-left),env(safe-area-inset-right));
+  --party-top:max(12px,env(safe-area-inset-top));
+  --party-bottom:max(12px,env(safe-area-inset-bottom));
+  --party-width:min(330px,calc(50vw - var(--party-edge) - 12px));
+}
+html.mobile-device body:has(> #friend-hud) #lobby[data-mobile-page=pause]::before {
+  background:linear-gradient(110deg,#0d081dd9,#180f23aa 46%,#0d081dd9);
+}
+html.mobile-device body:has(> #friend-hud) #lobby[data-mobile-page=pause] .col {
+  inset:var(--party-top) auto var(--party-bottom) max(var(--party-edge),calc(50vw - 380px));
+  width:var(--party-width); text-align:left;
+}
+html.mobile-device body:has(> #friend-hud) #lobby[data-mobile-page=pause] .col :is(h1,.under) { display:none }
+html.mobile-device body:has(> #friend-hud) #lobby[data-mobile-page=pause] .col .page {
+  margin:0; font-size:12px; letter-spacing:.14em; opacity:1;
+}
+html.mobile-device body:has(> #friend-hud) #lobby[data-mobile-page=pause] .col .body {
+  margin-top:8px; --choice-h:clamp(44px,10vh,54px);
+}
+html.mobile-device #friend-hud .pause {
+  inset:var(--party-top) max(var(--party-edge),calc(50vw - 380px)) var(--party-bottom) auto;
+  margin-block:auto; width:var(--party-width); height:fit-content;
+  max-height:calc(100% - var(--party-top) - var(--party-bottom)); overflow:auto;
+  pointer-events:auto; touch-action:pan-y; overscroll-behavior:contain; font-size:16px;
+  gap:10px; text-align:left; -webkit-text-size-adjust:100%; scrollbar-width:thin;
+}
+html.mobile-device #friend-hud .pause > * { flex:none }
+html.mobile-device #friend-hud .pause .count { font-size:12px; letter-spacing:.14em }
+html.mobile-device #friend-hud .pause .member + .member { margin-top:6px }
+html.mobile-device #friend-hud .pause button {
+  min-width:0; min-height:46px; font-size:16px; letter-spacing:.02em; padding:6px 9px;
+}
+html.mobile-device #friend-hud .pause .invite-url {
+  min-width:0; font-size:16px; -webkit-user-select:all; -webkit-touch-callout:default;
+}
+@media (orientation:portrait) {
+  html.mobile-device body:has(> #friend-hud) {
+    --party-width:min(380px,calc(100vw - 2 * var(--party-edge)));
+  }
+  html.mobile-device body:has(> #friend-hud) #lobby[data-mobile-page=pause] .col {
+    inset:var(--party-top) 0 calc(50% + 8px); margin-inline:auto; justify-content:flex-end;
+  }
+  html.mobile-device body:has(> #friend-hud) #lobby[data-mobile-page=pause] .col .body { --choice-h:clamp(44px,7vh,54px) }
+  html.mobile-device #friend-hud .pause {
+    inset:calc(50% + 8px) 0 auto; margin:0 auto;
+    max-height:calc(50% - var(--party-bottom) - 8px);
+  }
+}
+@media (orientation:portrait) and (max-height:540px) {
+  html.mobile-device body:has(> #friend-hud) #lobby[data-mobile-page=pause] .col .page { display:none }
+  html.mobile-device body:has(> #friend-hud) #lobby[data-mobile-page=pause] .col .body { margin:0 }
+  html.mobile-device #friend-hud .pause { gap:6px }
+  html.mobile-device #friend-hud .pause .member + .member { margin-top:3px }
+}
