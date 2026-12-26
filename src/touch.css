@@ -1,0 +1,211 @@
+/* The game canvas owns empty gestures, leaving menus free to scroll. */
+html.touch-playing, html.touch-playing body { touch-action: none; overscroll-behavior: none; }
+canvas.touch-aim, #touch-play, #touch-play * {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#touch-play {
+  --west: env(safe-area-inset-left, 0px);
+  --east: env(safe-area-inset-right, 0px);
+  --ground: max(8px, env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  --control-unit: calc(clamp(45px, 14vmin, 64px) * var(--touch-size, 1));
+  font-size: max(44px, var(--control-unit));
+  color: #ffefc6;
+}
+#touch-play[hidden], body.menued #touch-play, body.titled #touch-play, body.booked #touch-play { display: none; }
+#touch-play svg {
+  display: block;
+  pointer-events: none;
+  width: 68%;
+  height: 68%;
+  fill: currentColor;
+  overflow: visible;
+}
+#touch-play .touch-actions {
+  position: absolute;
+  right: var(--east);
+  bottom: var(--ground);
+}
+#touch-play.left-handed .touch-actions {
+  left: var(--west);
+  right: auto;
+  transform: scaleX(-1);
+}
+#touch-play.left-handed .touch-actions span { transform: translateX(-50%) scaleX(-1); }
+#touch-play button, #touch-play .touch-cancel, #touch-stick {
+  box-sizing: border-box;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 1em;
+  height: 1em;
+}
+#touch-play button {
+  background: url('/ui/medal.webp') center / 111% 111% no-repeat;
+  filter: drop-shadow(0 2px 3px #1a0f1adb);
+  appearance: none;
+  -webkit-appearance: none;
+  color: inherit;
+  font: inherit;
+  border: none;
+  padding: 0;
+  margin: 0;
+  pointer-events: auto;
+}
+#touch-play button.held, #touch-play #touch-drop.queued {
+  filter: drop-shadow(0 0 7px #ffdc71) brightness(1.23);
+}
+#touch-play #touch-dash { right: 2.22em; bottom: .25em; background-image: url('/ui/dash.webp'); }
+#touch-jump { right: .26em; bottom: 2.37em; }
+#touch-play button[hidden] { display: none; }
+/* Great Constellation sits above Jump, clear of Guard and the cancel scroll. */
+#touch-great { right: .26em; bottom: 3.55em; }
+#touch-play #touch-great span { bottom: 23%; font-size: max(7px, .13em); letter-spacing: .025em; }
+#touch-play #touch-great svg {
+  width: 48%;
+  height: 48%;
+  transform: translateY(-15%);
+  color: #dfc7ff;
+  filter: drop-shadow(0 0 3px #b390ff);
+}
+#touch-play #touch-great.waiting svg { opacity: .22; }
+#touch-great b {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font: bold max(12px, .25em)/1 Georgia, serif;
+}
+#touch-play.left-handed #touch-great b { transform: translate(-50%, -50%) scaleX(-1); }
+#touch-jump::before, #touch-drop::before {
+  content: '';
+  position: absolute;
+  inset: 19%;
+  filter: drop-shadow(0 0 3px #ffda706b);
+  background: url('./touch-art/jump.svg?inline') center / contain no-repeat;
+}
+#touch-jump.aloft::before { background-image: url('./touch-art/quill.svg?inline'); }
+#touch-drop::before { background-image: url('./touch-art/down.svg?inline'); }
+#touch-play.recovering :is(#touch-dash, #touch-jump.aloft):not(.held) { opacity: .58; }
+#touch-drop { right: 2.22em; bottom: 1.48em; }
+@media (prefers-reduced-motion: no-preference) {
+  #touch-drop:not([hidden]) { animation: touch-arrive .10s ease-out; }
+}
+@keyframes touch-arrive { from { opacity: 0; } to { opacity: 1; } }
+#touch-play #touch-cast {
+  width: 1.48em;
+  height: 1.48em;
+  bottom: .58em;
+  right: .52em;
+}
+#touch-play #touch-cast svg { width: 100%; height: 100%; }
+#touch-cast svg path {
+  transform: translate(12px, 9px) scale(.76);
+  fill: #fff1b8;
+  filter: drop-shadow(0 0 5px #ffb330cf);
+}
+#touch-cast .charge { filter: drop-shadow(0 0 4px #ffdc5e); }
+#touch-play #touch-cast.held {
+  box-shadow: 0 0 12px #ffe1a3;
+  filter: drop-shadow(0 0 8px #ffd36aa8) brightness(1.24);
+}
+#touch-cast.held svg path { filter: drop-shadow(0 0 10px #ffe371); }
+#touch-play span {
+  position: absolute;
+  bottom: 24.8%;
+  left: 50%;
+  transform: translateX(-50%);
+  font: normal max(9px, .173em)/1 Georgia, serif;
+  color: #ffeaab;
+  text-transform: uppercase;
+  letter-spacing: .055em;
+  pointer-events: none;
+  text-shadow: 0 1px 3px #110c22;
+}
+#touch-play .touch-cancel {
+  right: 1.52em;
+  bottom: 2.84em;
+  width: 1.94em;
+  height: .705em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 .09em .035em 0;
+  background: url('./touch-art/scroll.svg?inline') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 2px 3px #13091dcc);
+  visibility: hidden;
+  pointer-events: none;
+}
+#touch-play.casting .touch-cancel { visibility: visible; }
+#touch-play.cancelling .touch-cancel { filter: drop-shadow(0 0 6px #ff5f44) brightness(1.3); }
+#touch-play .touch-cancel svg { width: .35em; height: .35em; color: #e8b368; }
+#touch-play .touch-cancel span {
+  position: static;
+  transform: none;
+  text-transform: none;
+  font: italic max(.257em, 12px)/1 Georgia, serif;
+  color: #ffebc8;
+  letter-spacing: .022em;
+}
+#touch-play.left-handed .touch-cancel span { transform: scaleX(-1); }
+#touch-stick {
+  left: calc(var(--west) + .88em);
+  bottom: calc(var(--ground) + .48em);
+  width: 2.13em;
+  height: 2.13em;
+  box-shadow: inset 0 0 18px #1710266b;
+  background: radial-gradient(circle, #2517422e, #2619426e 65%, #0b0c1c99 74%);
+  opacity: .72;
+}
+#touch-play.left-handed #touch-stick { left: auto; right: calc(var(--east) + .88em); }
+#touch-play #touch-stick.held { left: 0; top: 0; bottom: auto; right: auto; opacity: 1; }
+#touch-stick::before {
+  content: '';
+  inset: -7.2%;
+  position: absolute;
+  background: url('./touch-art/rose.svg?inline') center / 100% no-repeat;
+  filter: drop-shadow(0 1px 2px #11091a99);
+}
+#touch-stick i {
+  position: absolute;
+  width: .8em;
+  height: .8em;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 38% 24%, #746885, #3f345c 46%, #261d3c 70%);
+  box-shadow: 0 2px 5px #180e25a8, inset 0 0 0 1px #6f3e23, inset 0 0 0 2.5px #e7bb72, inset 0 0 0 4px #44273b;
+}
+#touch-stick i::before {
+  content: '';
+  position: absolute;
+  inset: 27%;
+  background: linear-gradient(135deg, #fffbd7, #dc9d43);
+  clip-path: polygon(50% 0, 61% 37%, 95% 50%, 61% 61%, 50% 100%, 39% 61%, 5% 50%, 39% 37%);
+}
+#touch-stick.running i { box-shadow: 0 0 14px #ffe5969a, inset 0 0 0 1.8px #fff0bf, inset 0 0 14px #ebba6277; }
+#touch-stick.held { box-shadow: inset 0 0 15px #ffcf7f7d; }
+/* Reserve the center for the spell shortcuts. Right or left actions take 3.22 units. */
+@media (orientation: landscape) {
+  #touch-play {
+    --corner: calc(50vw - max(var(--west), var(--east)) - var(--tm-row-width) / 2 - 8px);
+    --headroom: calc(100vh - var(--ground) - max(7px, env(safe-area-inset-top, 0px)) - 48px);
+    font-size: max(44px, min(var(--control-unit), var(--corner) / 3.22, var(--headroom) / 3.55));
+  }
+  #touch-play.with-guard {
+    font-size: max(44px, min(var(--control-unit), var(--corner) / 3.22, var(--headroom) / 4.57));
+  }
+}
+@media (orientation: portrait) {
+  #touch-play { font-size: max(44px, min(var(--control-unit), (100vw - var(--west) - var(--east)) / 6)); }
+  #touch-play .touch-actions { bottom: calc(var(--ground) + .98em); }
+  #touch-play .touch-cancel { right: 1.44em; bottom: 2.85em; }
+  #touch-stick { bottom: calc(var(--ground) + 1.28em); left: calc(var(--west) + .39em); }
+  #touch-play.left-handed #touch-stick:not(.held) { right: calc(var(--east) + .39em); }
+}
