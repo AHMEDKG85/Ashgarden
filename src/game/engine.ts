@@ -2274,7 +2274,7 @@ export class SmallMagicEngine {
         // Red & Blue collide ahead of the caster in purple lightning then fire a massive void sphere!
         this.setSkyMood(0x1e0838, 0.58, 1.25);
         this.triggerScreenFlash('#c084fc');
-        const fwd = new THREE.Vector3(-Math.sin(this.yaw), 0, -Math.cos(this.yaw)).normalize();
+        const fwd = new THREE.Vector3(-Math.sin(this.playerYaw), 0, -Math.cos(this.playerYaw)).normalize();
         const right = new THREE.Vector3(-fwd.z, 0, fwd.x);
         const converge = start.clone().addScaledVector(fwd, 5.2).add(new THREE.Vector3(0, 0.65, 0));
         const redPos = converge.clone().addScaledVector(right, -2.1);
